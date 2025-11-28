@@ -6,15 +6,16 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // Configuración CORS completa
- app.enableCors({
+app.enableCors({
   origin: [
-    "http://localhost:5173",
-    "http://192.168.1.136:5173" 
+    "https://cronos-school.up.railway.app",  // FRONT EN PRODUCCIÓN
+    "https://backend-production-04cf.up.railway.app" // opcional
   ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   credentials: true,
 });
+
 
 
   // Validación global
@@ -27,7 +28,5 @@ async function bootstrap() {
   );
 
   await app.listen(3000, '0.0.0.0');
-    console.log('Servidor disponible en la red en el puerto 3000');
-
 }
 bootstrap();
